@@ -68,18 +68,54 @@ def route_signal(status: str = "offen", precheck_stufe: str = "", haupt_tn: str 
 
 
 def b2g_entwurf(gemeinde: str, anlass: str, route_cfg: dict) -> str:
+    key = route_cfg.get("route_key", "offen")
+    signatur = "Mit freundlichen Grüßen\nMathis Schmidt · DEMA Vertrieb GbR (Werlte)"
+
+    if key == "verifiziert_2026":
+        return (
+            f"Betreff: Versickerungsfähige Hoffläche & Niederschlagswassergebühr in {gemeinde}\n\n"
+            f"Sehr geehrte Damen und Herren,\n\n"
+            f"durch die gesplittete Niederschlagswassergebühr in {gemeinde} fallen für klassisch versiegelte "
+            f"Hof-, Zufahrts- und Betriebsflächen laufende jährliche Abgaben an.\n\n"
+            f"Als unabhängige Systemberatung für bema PU-Asphalt® unterstützen wir Eigentümer und Betriebe "
+            f"dabei, geeignete Flächen fugenlos und versickerungsfähig zu gestalten – ohne eigene Bauausführung "
+            f"und ohne pauschale Preisversprechen. {route_cfg['kernargument']}\n\n"
+            f"Alle Informationen zu technischen Voraussetzungen und zur kostenlosen Ersteinschätzung finden Sie unter:\n"
+            f"{route_cfg['landing_url']}\n\n"
+            f"{signatur}"
+        )
+
+    if key == "offen":
+        return (
+            f"Betreff: Unverbindliche Einordnung versickerungsfähiger Flächenbefestigung in {gemeinde}\n\n"
+            f"Sehr geehrte Damen und Herren,\n\n"
+            f"bei der Planung oder Sanierung von Zufahrten, Betriebshöfen und kommunalen Außenflächen "
+            f"gewinnen versickerungsfähige Beläge zur Regenwasserentlastung zunehmend an Bedeutung.\n\n"
+            f"Als unabhängige Systemberatung rund um bema PU-Asphalt® prüfen wir vorab fachlich, ob ein "
+            f"offenporiger Aufbau für das jeweilige Vorhaben in {gemeinde} technisch infrage kommt – "
+            f"ohne eigene Bauausführung und ohne pauschale Quadratmeterpreise. {route_cfg['kernargument']}\n\n"
+            f"Häufige Fragen zu Belastbarkeit, Bauhof-Pflege, Frostverhalten und Nachweisen haben wir unter:\n"
+            f"{route_cfg['landing_url']}\n\n"
+            f"{signatur}"
+        )
+
+    # bplan_fokus & kataster_a_lead (echtes B2G an Bauamt / Planer / Bauhof)
+    thema_label = (
+        "Versickerung & Schwammstadt im Bebauungsplan"
+        if key == "bplan_fokus"
+        else "Kommunale Flächenentsiegelung & Bauhof-Entlastung"
+    )
     return (
-        f"Betreff: Entsiegelung & versickerungsfähige Flächenbefestigung in {gemeinde} ({anlass})\n\n"
+        f"Betreff: {thema_label} in {gemeinde}\n\n"
         f"Sehr geehrte Damen und Herren,\n\n"
-        f"im Rahmen der kommunalen Klimaanpassung und Starkregenvorsorge ({anlass}) unterstützen wir "
-        f"Bauämter, Tiefbauämter und Planungsbüros als unabhängige Systemberatung rund um "
-        f"bema PU-Asphalt® – ohne eigene Bauausführung und ohne pauschale Preisversprechen.\n\n"
-        f"Schwerpunkt für Ihr Vorhaben: {route_cfg['kernargument']}\n\n"
-        f"Alle technischen Einordnungen, Antworten zu Bauhof-Pflege, Frost und Umweltverträglichkeit "
-        f"sowie die Möglichkeit zur Anforderung von LV-Textbausteinen und Prüfzeugnissen finden Sie unter:\n"
+        f"bei Bauleitplanung, Erschließung und Sanierung kommunaler Außenflächen unterstützt die "
+        f"DEMA Vertrieb GbR Bauämter, Tiefbauämter und Planungsbüros als unabhängige Systemberatung "
+        f"rund um bema PU-Asphalt® – ohne eigene Bauausführung und ohne pauschale Preisversprechen.\n\n"
+        f"Schwerpunkt für {gemeinde}: {route_cfg['kernargument']}\n\n"
+        f"Technische Einordnungen, Antworten zu Bauhof-Pflege, Frost und Umweltverträglichkeit sowie "
+        f"die Möglichkeit zur Anforderung von LV-Textbausteinen und Prüfzeugnissen finden Sie unter:\n"
         f"{route_cfg['landing_url']}\n\n"
-        f"Mit freundlichen Grüßen\n"
-        f"Mathis Schmidt · DEMA Vertrieb GbR (Werlte)"
+        f"{signatur}"
     )
 
 
