@@ -93,7 +93,7 @@ def b2g_entwurf(gemeinde: str, anlass: str, route_cfg: dict) -> str:
             f"gewinnen versickerungsfähige Beläge zur Regenwasserentlastung zunehmend an Bedeutung.\n\n"
             f"Als unabhängige Systemberatung rund um bema PU-Asphalt® prüfen wir vorab fachlich, ob ein "
             f"offenporiger Aufbau für das jeweilige Vorhaben in {gemeinde} technisch infrage kommt – "
-            f"ohne eigene Bauausführung und ohne pauschale Quadratmeterpreise. {route_cfg['kernargument']}\n\n"
+            f"ohne eigene Bauausführung und ohne pauschale Quadratmeterpreise. Eine erste Einschätzung von Unterbau, Nutzungslast und Versickerungsziel erfolgt unverbindlich.\n\n"
             f"Häufige Fragen zu Belastbarkeit, Bauhof-Pflege, Frostverhalten und Nachweisen haben wir unter:\n"
             f"{route_cfg['landing_url']}\n\n"
             f"{signatur}"
