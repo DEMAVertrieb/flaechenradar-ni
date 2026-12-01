@@ -15,6 +15,7 @@ import requests
 import streamlit as st
 
 from gebuehren import _GEBUEHREN, gebuehr
+from b2g_router import route_signal, b2g_entwurf
 
 st.set_page_config(
     page_title="FlächenRadar · Regenwasser-, Hitze- & Satzungs-Check",
@@ -451,6 +452,14 @@ if ss.last_mehrwert and ss.last_signal:
         unsafe_allow_html=True,
     )
     st.markdown(mw["text"])
+    _r_cfg = route_signal(
+        status=ev.get("satzung_status", "offen"),
+        haupt_tn=ev.get("nutzung", ""),
+    )
+    st.info(
+        f"**Passender Fachbereich ({_r_cfg['zielgruppe']}):** "
+        f"[{_r_cfg['cta_text']}]({_r_cfg['landing_url']})"
+    )
     if ss.last_lead_id:
         st.success(f"Rückmeldung angefordert (Vorgang: {ss.last_lead_id}). Wir melden uns zeitnah bei Ihnen.")
     st.caption(f"Analyse-Kennung: {ev['event_id']} · Unverbindliche Erstorientierung.")
@@ -469,6 +478,14 @@ with st.expander("Datenschutz, Quellen & Admin-Export"):
     if APP_PASSWORD:
         pw = st.text_input("Admin-Passwort", type="password", key="admin_pw_v51")
         if pw == APP_PASSWORD:
+            if ss.get("last_signal"):
+                _ev = ss["last_signal"]
+                _rc = route_signal(status=_ev.get("satzung_status", "offen"), haupt_tn=_ev.get("nutzung", ""))
+                st.text_area(
+                    "B2G / B2B Anschreiben-Entwurf (Human-in-the-Loop · nur Vorschau)",
+                    value=b2g_entwurf(_ev.get("ort", "Ihre Kommune"), _ev.get("anliegen", "Flächenentsiegelung"), _rc),
+                    height=220,
+                )
             c_a, c_b = st.columns(2)
             if EVENTS_FILE.exists():
                 raw_sig = EVENTS_FILE.read_text(encoding="utf-8")
